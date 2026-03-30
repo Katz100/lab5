@@ -1,0 +1,91 @@
+<%- include("partials/header.ejs") %>
+
+    <body class="bg-light">
+        <div class="p-3 mb-2 bg-primary text-white text-center my-4">
+            <h1 class="display-4 fw-bold">Quote Finder</h1>
+        </div>
+
+        <div class="container">
+            <div class="row g-4 mb-4">
+                <div class="col-sm">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">Keyword Seach</h5>
+                            <form action="/searchByKeyword">
+                                <input type="text" name="keyword">
+                                <br>
+                                <button class="btn btn-primary mt-2">Search by keyword</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">Author Search</h5>
+                            <form action="/searchByAuthor">
+                                <select name="authorId">
+                                    <% for (author of authors) { %>
+                                        <option value="<%=author.authorId%>">
+                                            <%=author.firstName + " " + author.lastName%>
+                                        </option>
+                                        <% } %>
+                                </select>
+                                <br>
+                                <button class="btn btn-primary mt-2">Search by Author</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 mb-4">
+                <div class="col-sm">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Category Search</h5>
+                            <form action="/searchByCategory">
+                                <select id="categoryForm" name="category">
+                                </select>
+                                <br>
+                                <button class="btn btn-primary mt-2">Search by Category</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm">
+                    <div class="card h-100 ">
+                        <div class="card-body">
+                            <h5 class="card-title">Likes Search</h5>
+                            <form action="/searchByLikes">
+                                Minimum: <input type="number" name="min"><br>
+                                Maximum: <input type="number" name="max">
+                                <br>
+                                <button class="btn btn-primary mt-2">Search by Likes</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <%- include("partials/footer.ejs") %>
+
+            <script>
+                async function getCategories() {
+                    let category = document.querySelector("#categoryForm");
+                    let url = `api/category/`;
+                    let response = await fetch(url);
+                    let data = await response.json();
+                    console.log(data);
+                    for (let i of data) {
+                        category.innerHTML += `
+                    <option value="${i.category}"> ${i.category} </option>`;
+                    }
+                }
+                getCategories();
+            </script>
+    </body>
+    </hmtl>
